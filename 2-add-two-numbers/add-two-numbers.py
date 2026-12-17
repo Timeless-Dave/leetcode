@@ -5,16 +5,35 @@
 #         self.next = next
 class Solution:
     def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:
+        dummy = ListNode()
         carry = 0
-        dummy = ListNode(0)
+        #while loop as long as any of the lists aren't empty 
+        #and also the carry, we add their values together, 
+        #update the carry, and 
+        #update the list. 
+        #then when done, we return the list 
+        #after the input lists are empty and there's no more carry
+
         tail = dummy
         while l1 or l2 or carry:
-            v1 = l1.val if l1 else 0
-            v2 = l2.val if l2 else 0
-            total = v1 + v2 + carry
+            if l1:
+                a = l1.val
+                l1=l1.next
+            else:
+                a=0
+            if l2:
+                b = l2.val
+                l2=l2.next
+            else:
+                b=0
+            
+            total = a+b+carry
             carry = total //10
-            tail.next = ListNode(total %10)
+            tail.next = ListNode(total%10)
             tail = tail.next
-            if l1: l1 = l1.next
-            if l2: l2=l2.next
+            # if l1:
+            #     l1=l1.next
+            # if l2:
+            #     l2=l2.next
+
         return dummy.next
