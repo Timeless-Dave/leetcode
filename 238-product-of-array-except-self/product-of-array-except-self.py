@@ -4,9 +4,9 @@ class Solution:
         # another thing is to use one array, then do the pre mul first, then post mul after it.
 
         prev = 1
-        res = [1] * len(nums)
+        res = []
         for i in range(len(nums)):
-            res[i] = prev
+            res.append(prev)
             prev *= nums[i]
         post = 1
         for i in range(len(nums)-1, -1, -1):
