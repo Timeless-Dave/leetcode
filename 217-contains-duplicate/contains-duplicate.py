@@ -3,9 +3,8 @@ class Solution:
         #use hashset
         hashset = set()
         for num in nums:
-            if num not in hashset:
-                hashset.add(num)
-            else:
+            if num in hashset:
                 return True
+            hashset.add(num)
         return False
         
